@@ -39,7 +39,7 @@ h1{font-size:clamp(2.3rem,5vw,3.7rem);line-height:1.06;letter-spacing:-.03em;mar
 .hero-points{display:flex;gap:20px;flex-wrap:wrap;margin-top:26px;color:#9fd8d2;font-size:.92rem;font-weight:650}
 .hero-points span::before{content:"✓ ";color:#2dd4bf;font-weight:900}
 /* mockup */
-.stage{position:relative;min-height:868px;margin-top:44px}
+.stage{position:relative;min-height:990px;margin-top:44px}
 .inbox{position:absolute;right:0;top:0;width:min(540px,100%);background:#fff;color:var(--ink);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
 .inbox-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:800}
 .dot{width:11px;height:11px;border-radius:50%}.inbox-head small{margin-left:auto;color:var(--muted);font-weight:650}
@@ -64,7 +64,7 @@ h1{font-size:clamp(2.3rem,5vw,3.7rem);line-height:1.06;letter-spacing:-.03em;mar
 .widget{position:absolute;left:0;bottom:0;width:min(330px,88%);z-index:2;background:#fff;color:var(--ink);border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.35);overflow:hidden;border:1px solid rgba(255,255,255,.5)}
 .widget-head{background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;padding:15px 18px}
 .widget-head b{display:block}.widget-head span{font-size:.8rem;opacity:.88}
-.widget-body{padding:15px;display:grid;gap:9px;min-height:150px}
+.widget-body{padding:15px;display:grid;gap:9px;min-height:150px;max-height:240px;overflow-y:auto}
 .chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 15px 15px}
 .chip{border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;font-weight:700;font-size:.8rem;padding:7px 12px;border-radius:999px;cursor:pointer}
 .chip:hover{background:var(--mint)}
@@ -149,11 +149,45 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
 .btn.danger-ghost{background:#fff;color:#b91c1c;border:1px solid #fecaca;box-shadow:none}
 @media(max-width:960px){.demo-grid{grid-template-columns:1fr}.demo-chat{height:360px}}
 @media(max-width:620px){.demo-chat{height:340px;padding:16px}.demo-form{flex-wrap:wrap}.demo-form .btn{width:100%}.panel{padding:20px}}
+/* interactive controls */
+.menu-btn{display:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font:inherit;font-weight:750;cursor:pointer;margin-left:auto}
+.hero-points button{background:none;border:0;color:inherit;font:inherit;font-weight:650;cursor:pointer;padding:0;text-align:left}
+.hero-points button::before{content:"✓ ";color:#2dd4bf;font-weight:900}
+.hero-points button:hover{text-decoration:underline}
+button.badge{border:0;font:inherit;text-align:left;cursor:pointer}
+.ticket{width:100%;text-align:left;background:#fff;font:inherit;cursor:pointer}
+.ticket:hover{border-color:#99f6e4}
+.inbox-foot{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;background:#f8fdfd}
+.hero-form{display:flex;gap:8px;padding:0 15px 15px}
+.hero-form input{flex:1;min-width:0;padding:10px 14px;border:1px solid var(--line);border-radius:999px;font:inherit;font-size:.9rem}
+.hero-form input:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:transparent}
+.feature-card{display:flex;flex-direction:column}
+.feature-card p{flex:1}
+.action-btn{align-self:flex-start;margin-top:18px;background:#f0fdfa;border:1px solid #99f6e4;color:#0f766e;font:inherit;font-weight:750;font-size:.9rem;padding:9px 16px;border-radius:999px;cursor:pointer}
+.action-btn:hover{background:var(--mint)}
+.step .action-btn{margin-top:16px}
+.faq-ask{margin-top:12px}
+.price-card.selected{outline:3px solid var(--cyan);outline-offset:3px}
+.plan-summary{margin-top:30px;background:#fff;border:1px solid #99f6e4;border-radius:var(--radius);padding:24px 28px}
+.plan-summary h3{margin:0 0 8px}
+.plan-summary p{color:var(--muted);margin:0 0 16px}
+.plan-summary .panel-actions{margin-top:0}
+.embed-code{white-space:pre-wrap;word-break:break-all;background:#06202e;color:#ccfbf1;padding:14px;border-radius:12px;font-size:.8rem;line-height:1.5;margin:0 0 14px}
+.kb-list button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0;text-align:left}
+.kb-list button:hover{color:var(--teal);text-decoration:underline}
+.esc-list .resolve-btn{display:block;margin-top:8px;background:#fff;border:1px solid #f59e0b;color:#92400e;font:inherit;font-weight:750;font-size:.82rem;padding:6px 14px;border-radius:999px;cursor:pointer}
+.feedback-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.fb-btn{background:#fff;border:1px solid #99f6e4;color:#0f766e;font:inherit;font-weight:700;font-size:.8rem;padding:5px 12px;border-radius:999px;cursor:pointer}
+.fb-btn:disabled{opacity:.55;cursor:default}
+.fb-note{font-size:.8rem;color:var(--teal);font-weight:700}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap}
+.panel.flash{outline:3px solid var(--cyan);outline-offset:2px}
+@media(max-width:960px){.menu-btn{display:inline-block}nav{flex-wrap:wrap}.nav-links.open{display:flex;flex-basis:100%;order:4;flex-direction:column;gap:12px;padding:10px 0 4px}}
 /* reveal */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
-@media(max-width:960px){.hero-grid{grid-template-columns:1fr;padding-top:52px;padding-bottom:64px}.stage{min-height:868px;max-width:620px;width:100%}.grid3{grid-template-columns:1fr 1fr}.step-grid{grid-template-columns:1fr 1fr}.price-card.popular{transform:none}.nav-links{display:none}}
-@media(max-width:620px){.grid3,.step-grid,.faq-grid{grid-template-columns:1fr}.stage{min-height:920px}.inbox-body{grid-template-columns:1fr}.tickets{display:none}.widget{width:min(340px,100%)}.badge.b1{left:0}.badge.b2{top:auto;bottom:322px;right:8px}.hero-grid{padding-top:48px;padding-bottom:56px}.cta{padding:42px 22px}section{padding:60px 0}}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr;padding-top:52px;padding-bottom:64px}.stage{min-height:990px;max-width:620px;width:100%}.grid3{grid-template-columns:1fr 1fr}.step-grid{grid-template-columns:1fr 1fr}.price-card.popular{transform:none}.nav-links{display:none}}
+@media(max-width:620px){.grid3,.step-grid,.faq-grid{grid-template-columns:1fr}.stage{min-height:1220px}.inbox-body{grid-template-columns:1fr}.tickets{grid-template-columns:1fr 1fr;border-right:0;border-bottom:1px solid var(--line)}.widget{width:min(340px,100%)}.badge.b1{left:0}.badge.b2{top:auto;bottom:356px;right:8px}.hero-grid{padding-top:48px;padding-bottom:56px}.cta{padding:42px 22px}section{padding:60px 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -163,9 +197,10 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
 <header>
   <div class="wrap"><nav aria-label="Main">
     <a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg></span>SupportBot</a>
-    <div class="nav-links">
+    <div class="nav-links" id="navLinks">
       <a href="#live-demo">Live demo</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
     </div>
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <a class="btn small" href="https://github.com/shubhamgautambagde/ai-customer-support-chatbot">Get the code</a>
   </nav></div>
 </header>
@@ -181,21 +216,21 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
         <a class="btn" href="#live-demo">Try the live demo</a>
         <a class="btn ghost" href="#pricing">See pricing</a>
       </div>
-      <div class="hero-points"><span>No AI key required</span><span>One embed snippet</span><span>Agent inbox built in</span></div>
+      <div class="hero-points"><button type="button" data-action="ai-key">No AI key required</button><button type="button" data-action="embed">One embed snippet — copy it</button><button type="button" data-action="inbox">Agent inbox built in</button></div>
     </div>
 
     <div class="stage" aria-label="Product preview: agent inbox and chat widget with sample data">
-      <div class="badge b1"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Approved knowledge only<small>Drafts never reach customers</small></span></div>
+      <button type="button" class="badge b1" data-action="kb" aria-label="See the approved knowledge base in the demo"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Approved knowledge only<small>Drafts never reach customers — tap to view</small></span></button>
       <div class="inbox">
         <div class="inbox-head"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span>&nbsp;Agent inbox <small>Sample data</small></div>
         <div class="inbox-body">
           <div class="tickets">
-            <div class="ticket active"><b>Refund for damaged item</b><span class="pill esc">Escalated</span> <span>low confidence</span></div>
-            <div class="ticket"><b>Delivery time to my city?</b><span class="pill ok">Answered</span> <span>with citation</span></div>
-            <div class="ticket"><b>Change my plan</b><span class="pill open">Open</span> <span>agent replying</span></div>
-            <div class="ticket"><b>Password reset help</b><span class="pill ok">Resolved</span> <span>feedback received</span></div>
+            <button type="button" class="ticket active" data-ticket="0" aria-pressed="true"><b>Refund for damaged item</b><span class="pill esc">Escalated</span> <span>low confidence</span></button>
+            <button type="button" class="ticket" data-ticket="1" aria-pressed="false"><b>Delivery time to my city?</b><span class="pill ok">Answered</span> <span>with citation</span></button>
+            <button type="button" class="ticket" data-ticket="2" aria-pressed="false"><b>Change my plan</b><span class="pill open">Open</span> <span>agent replying</span></button>
+            <button type="button" class="ticket" data-ticket="3" aria-pressed="false"><b>Password reset help</b><span class="pill ok">Resolved</span> <span>feedback received</span></button>
           </div>
-          <div class="thread">
+          <div class="thread" id="inboxThread" aria-live="polite">
             <div class="msg visitor">My parcel arrived damaged. Can I get a refund?</div>
             <div class="msg bot">I don’t have an approved answer for damaged-item refunds, so I’ve passed this to a human agent with our full conversation.<span class="cite">Confidence below threshold → escalated, never guessed</span></div>
             <div class="msg agent">Hi, I’m Priya from support. I can see your order details — let me sort the refund for you.</div>
@@ -203,8 +238,9 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
             <span class="typing" aria-label="Agent is typing"><i></i><i></i><i></i></span>
           </div>
         </div>
+        <div class="inbox-foot"><button class="btn small" type="button" id="inboxOpen">Open this in the live demo</button><button class="btn ghost small" type="button" id="agentReply">Reply as agent</button></div>
       </div>
-      <div class="badge b2"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg><span>Every answer cited<small>Source shown to the visitor</small></span></div>
+      <button type="button" class="badge b2" data-action="citations" aria-label="See a cited answer in the demo"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg><span>Every answer cited<small>Source shown to the visitor — tap to try</small></span></button>
       <div class="widget">
         <div class="widget-head"><b>Support Assistant</b><span>Typically answers from approved FAQs</span></div>
         <div class="widget-body" id="chatBody" aria-live="polite">
@@ -212,8 +248,14 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
         </div>
         <div class="chips">
           <button class="chip" type="button" data-q="How long does delivery take?" data-a="Standard delivery takes 3–5 business days, and tracking is shared by email once your order ships." data-c="Source: Delivery FAQ (approved)">Delivery time?</button>
+          <button class="chip" type="button" data-q="What are your prices?" data-a="Free is ₹0/month, Starter is ₹999/month, and Growth is ₹2,499/month in the sample plans." data-c="Source: Pricing and plans FAQ (approved)">Pricing?</button>
           <button class="chip" type="button" data-q="Do you offer gift wrapping?" data-a="I don’t have an approved answer for that yet, so I’d escalate this to a human agent instead of guessing." data-c="Below confidence threshold → agent inbox">Gift wrapping?</button>
         </div>
+        <form class="hero-form" id="heroForm">
+          <label class="skip" for="heroInput">Ask the hero widget a question</label>
+          <input type="text" id="heroInput" placeholder="Ask a question…" autocomplete="off" maxlength="300">
+          <button class="btn small" type="submit">Send</button>
+        </form>
       </div>
     </div>
   </div>
@@ -238,7 +280,7 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
           <p>Tap one, or type your own. The last one is deliberately outside the knowledge base.</p>
           <div class="sample-chips" id="sampleChips"></div>
         </div>
-        <div class="panel reveal">
+        <div class="panel reveal" id="faqPanel">
           <h3>Add an FAQ to the knowledge base</h3>
           <p>Add your own approved answer and the bot can use it immediately. It is saved only in this browser (localStorage).</p>
           <form class="faq-form" id="faqForm">
@@ -249,7 +291,7 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
             <div class="form-msg" id="faqMsg" role="status"></div>
           </form>
         </div>
-        <div class="panel reveal">
+        <div class="panel reveal" id="escPanel">
           <h3>Escalations to a human agent</h3>
           <p>Questions with no approved answer are logged here, like the agent inbox in the real product. Saved only in this browser.</p>
           <ul class="esc-list" id="escList"></ul>
@@ -259,10 +301,20 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
             <button class="btn danger-ghost small" type="button" id="resetDemo">Reset demo data</button>
           </div>
         </div>
-        <div class="panel reveal">
+        <div class="panel reveal" id="kbPanel">
           <h3>Approved knowledge base <span id="kbCount" class="pill ok"></span></h3>
           <p>The bot may answer only from these entries. Your added FAQs appear here too.</p>
           <ul class="kb-list" id="kbList"></ul>
+        </div>
+        <div class="panel reveal" id="embedPanel">
+          <h3>Embed snippet (demo)</h3>
+          <p>This is the shape of the one-snippet embed. It is a demo placeholder: replace the domain, workspace, and signed token with values from your own deployment — pasting this exact snippet will not load a live widget from GitHub Pages.</p>
+          <pre class="embed-code" id="embedCode">&lt;script src="https://your-domain.example/supportbot/widget.js" data-workspace="YOUR_WORKSPACE" data-token="YOUR_SIGNED_TOKEN" async&gt;&lt;/script&gt;</pre>
+          <div class="panel-actions">
+            <button class="btn small" type="button" id="copyEmbed">Copy embed code</button>
+            <button class="btn ghost small" type="button" data-action="embed-ask">Ask the bot about embedding</button>
+          </div>
+          <div class="form-msg" id="embedMsg" role="status" style="margin-top:10px"></div>
         </div>
       </div>
     </div>
@@ -273,12 +325,12 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
   <div class="wrap">
     <div class="section-head reveal"><span class="kicker">Features</span><h2>Grounded answers, graceful handoffs</h2><p>Everything runs on your own PHP hosting — your knowledge, your conversations, your database.</p></div>
     <div class="grid3">
-      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><h3>Approved knowledge base</h3><p>Add FAQs or upload txt, md, and csv files. Entries start as drafts and only approved knowledge can ever be retrieved.</p></article>
-      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Citations + confidence</h3><p>Answers cite their source. Below your confidence threshold the bot escalates instead of inventing an answer.</p></article>
-      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></div><h3>Agent inbox</h3><p>Escalations arrive with full conversation context. Agents reply, resolve, or delete from one inbox.</p></article>
-      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><h3>Embed anywhere</h3><p>One script tag adds the chat widget to your site, locked to your allowed domains with a signed token you can rotate.</p></article>
-      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Teams &amp; workspaces</h3><p>Owner, admin, agent, and viewer roles per workspace, with every query scoped to the workspace for tenant isolation.</p></article>
-      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></div><h3>Feedback &amp; usage</h3><p>Visitors rate each bot answer. Dashboard, feedback views, plan quotas, data export, and an audit log close the loop.</p></article>
+      <article class="card feature-card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><h3>Approved knowledge base</h3><p>Add FAQs or upload txt, md, and csv files. Entries start as drafts and only approved knowledge can ever be retrieved.</p><button class="action-btn" type="button" data-action="add-faq">Add an FAQ in the demo</button></article>
+      <article class="card feature-card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Citations + confidence</h3><p>Answers cite their source. Below your confidence threshold the bot escalates instead of inventing an answer.</p><button class="action-btn" type="button" data-action="citations">See a cited answer</button></article>
+      <article class="card feature-card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></div><h3>Agent inbox</h3><p>Escalations arrive with full conversation context. Agents reply, resolve, or delete from one inbox.</p><button class="action-btn" type="button" data-action="inbox">Open the escalation inbox</button></article>
+      <article class="card feature-card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><h3>Embed anywhere</h3><p>One script tag adds the chat widget to your site, locked to your allowed domains with a signed token you can rotate.</p><button class="action-btn" type="button" data-action="embed">Copy the embed snippet</button></article>
+      <article class="card feature-card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Teams &amp; workspaces</h3><p>Owner, admin, agent, and viewer roles per workspace, with every query scoped to the workspace for tenant isolation.</p><button class="action-btn" type="button" data-action="teams">Ask about team seats</button></article>
+      <article class="card feature-card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></div><h3>Feedback &amp; usage</h3><p>Visitors rate each bot answer. Dashboard, feedback views, plan quotas, data export, and an audit log close the loop.</p><button class="action-btn" type="button" data-action="feedback">Try answer feedback</button></article>
     </div>
   </div>
 </section>
@@ -287,10 +339,10 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
   <div class="wrap">
     <div class="section-head reveal"><span class="kicker">How it works</span><h2>From install to first answer</h2><p>No framework and no AI key needed — core PHP with PDO prepared statements, CSRF protection, and encrypted storage for optional LLM keys.</p></div>
     <div class="step-grid">
-      <article class="step reveal"><h3>Install on your hosting</h3><p>Upload to PHP 8.3+ hosting, point the document root at <code>public/</code>, copy <code>config.example.php</code>, and connect MySQL 8. Tables auto-create.</p></article>
-      <article class="step reveal"><h3>Add &amp; approve knowledge</h3><p>Register to create a workspace, add FAQs or upload documents, review them, and approve what the bot may use.</p></article>
-      <article class="step reveal"><h3>Embed the widget</h3><p>Set your allowed domains, copy the embed snippet into your website, and preview the widget before going live.</p></article>
-      <article class="step reveal"><h3>Answer &amp; escalate</h3><p>Confident answers go out with citations. Uncertain cases land in the agent inbox; feedback shows what to improve.</p></article>
+      <article class="step reveal"><h3>Install on your hosting</h3><p>Upload to PHP 8.3+ hosting, point the document root at <code>public/</code>, copy <code>config.example.php</code>, and connect MySQL 8. Tables auto-create.</p><button class="action-btn" type="button" data-action="setup">Ask about setup requirements</button></article>
+      <article class="step reveal"><h3>Add &amp; approve knowledge</h3><p>Register to create a workspace, add FAQs or upload documents, review them, and approve what the bot may use.</p><button class="action-btn" type="button" data-action="add-faq">Add and approve an FAQ</button></article>
+      <article class="step reveal"><h3>Embed the widget</h3><p>Set your allowed domains, copy the embed snippet into your website, and preview the widget before going live.</p><button class="action-btn" type="button" data-action="embed">Copy the embed snippet</button></article>
+      <article class="step reveal"><h3>Answer &amp; escalate</h3><p>Confident answers go out with citations. Uncertain cases land in the agent inbox; feedback shows what to improve.</p><button class="action-btn" type="button" data-action="escalate">See an escalation happen</button></article>
     </div>
   </div>
 </section>
@@ -299,9 +351,13 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
   <div class="wrap">
     <div class="section-head reveal"><span class="kicker">Pricing</span><h2>Simple sample plans in rupees</h2><p>Configurable in the <code>plans</code> table. These are sample defaults for your own deployment, not a hosted service.</p></div>
     <div class="grid3">
-      <article class="card price-card reveal"><h3>Free</h3><p class="amount">₹0<small>/month</small></p><p>Try it on your own site.</p><ul><li>200 bot messages/month</li><li>1 team seat</li><li>Approved knowledge + citations</li><li>Agent inbox &amp; feedback</li></ul><a class="btn ghost" href="https://github.com/shubhamgautambagde/ai-customer-support-chatbot">Start free</a></article>
-      <article class="card price-card popular reveal"><span class="tag">Most popular</span><h3>Starter</h3><p class="amount">₹999<small>/month</small></p><p>For a growing support queue.</p><ul><li>2,000 bot messages/month</li><li>3 team seats</li><li>Embed widget + allowed domains</li><li>Optional LLM rephrasing (your key)</li></ul><a class="btn" href="https://github.com/shubhamgautambagde/ai-customer-support-chatbot">Get Starter</a></article>
-      <article class="card price-card reveal"><h3>Growth</h3><p class="amount">₹2,499<small>/month</small></p><p>For busier teams and workspaces.</p><ul><li>10,000 bot messages/month</li><li>10 team seats</li><li>Roles, audit log &amp; data export</li><li>Confidence threshold control</li></ul><a class="btn ghost" href="https://github.com/shubhamgautambagde/ai-customer-support-chatbot">Get Growth</a></article>
+      <article class="card price-card reveal"><h3>Free</h3><p class="amount">₹0<small>/month</small></p><p>Try it on your own site.</p><ul><li>200 bot messages/month</li><li>1 team seat</li><li>Approved knowledge + citations</li><li>Agent inbox &amp; feedback</li></ul><button class="btn ghost plan-btn" type="button" data-plan="free" aria-pressed="false">Select Free</button></article>
+      <article class="card price-card popular reveal"><span class="tag">Most popular</span><h3>Starter</h3><p class="amount">₹999<small>/month</small></p><p>For a growing support queue.</p><ul><li>2,000 bot messages/month</li><li>3 team seats</li><li>Embed widget + allowed domains</li><li>Optional LLM rephrasing (your key)</li></ul><button class="btn plan-btn" type="button" data-plan="starter" aria-pressed="false">Select Starter</button></article>
+      <article class="card price-card reveal"><h3>Growth</h3><p class="amount">₹2,499<small>/month</small></p><p>For busier teams and workspaces.</p><ul><li>10,000 bot messages/month</li><li>10 team seats</li><li>Roles, audit log &amp; data export</li><li>Confidence threshold control</li></ul><button class="btn ghost plan-btn" type="button" data-plan="growth" aria-pressed="false">Select Growth</button></article>
+    </div>
+    <div class="plan-summary" id="planSummary" aria-live="polite">
+      <h3>No plan selected yet</h3>
+      <p>Select Free, Starter, or Growth above to see an honest summary here. Nothing is charged in this demo and no payment gateway is integrated yet.</p>
     </div>
     <p class="note">Honest note: no payment gateway is integrated yet — plan changes are recorded as requests and nothing is charged or faked as paid.</p>
   </div>
@@ -312,10 +368,10 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
     <div class="section-head reveal"><span class="kicker">FAQ &amp; honest limits</span><h2>What it does — and what it doesn’t yet</h2></div>
     <div class="faq-grid">
       <div class="reveal">
-        <details open><summary>Does the bot make up answers?</summary><p>No. It retrieves only from admin-approved knowledge in that workspace, cites the source, and escalates below the confidence threshold. Drafts and other workspaces’ knowledge are never used.</p></details>
-        <details><summary>Do I need an AI API key?</summary><p>No. Built-in retrieval works without one. Optionally, an OpenAI-compatible LLM can rephrase retrieved answers using your own key, stored encrypted — it still cannot answer beyond the approved sources.</p></details>
-        <details><summary>What do I need to run it?</summary><p>PHP 8.3+ with pdo_mysql, mbstring, openssl, and curl, plus MySQL 8 on your own hosting. A SQLite fallback exists for local demo and development only.</p></details>
-        <details><summary>How do I add it to my website?</summary><p>Copy the embed snippet from Bot &amp; Widget settings and list your allowed domains. The widget token is signed and can be rotated if it leaks.</p></details>
+        <details open><summary>Does the bot make up answers?</summary><p>No. It retrieves only from admin-approved knowledge in that workspace, cites the source, and escalates below the confidence threshold. Drafts and other workspaces’ knowledge are never used.</p><button class="action-btn faq-ask" type="button" data-ask="What happens when the bot does not know the answer?">Ask this in the demo</button></details>
+        <details><summary>Do I need an AI API key?</summary><p>No. Built-in retrieval works without one. Optionally, an OpenAI-compatible LLM can rephrase retrieved answers using your own key, stored encrypted — it still cannot answer beyond the approved sources.</p><button class="action-btn faq-ask" type="button" data-ask="Do I need an AI API key?">Ask this in the demo</button></details>
+        <details><summary>What do I need to run it?</summary><p>PHP 8.3+ with pdo_mysql, mbstring, openssl, and curl, plus MySQL 8 on your own hosting. A SQLite fallback exists for local demo and development only.</p><button class="action-btn faq-ask" type="button" data-ask="What hosting do I need for setup?">Ask this in the demo</button></details>
+        <details><summary>How do I add it to my website?</summary><p>Copy the embed snippet from Bot &amp; Widget settings and list your allowed domains. The widget token is signed and can be rotated if it leaks.</p><button class="action-btn faq-ask" type="button" data-ask="How do I add the chat widget to my website?">Ask this in the demo</button></details>
       </div>
       <div class="limits reveal">
         <h3>Before production, know this</h3>
@@ -327,6 +383,10 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
           <li><strong>Legal pages:</strong> privacy, terms, and contact are placeholders for owner review.</li>
           <li><strong>This demo</strong> chat is browser-only keyword matching over sample FAQs (your additions stay in your browser) — it is not an AI model, and the real app runs on your hosting, not GitHub Pages.</li>
         </ul>
+        <div class="panel-actions">
+          <button class="action-btn" type="button" data-ask="How does password reset work?">Ask about password reset</button>
+          <button class="action-btn" type="button" data-action="embed">Copy the demo embed snippet</button>
+        </div>
       </div>
     </div>
   </div>
@@ -336,7 +396,7 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
   <div class="wrap"><div class="cta reveal">
     <h2>Give routine questions to the bot.<br>Keep the hard ones human.</h2>
     <p>Clone the repository, install it on your hosting, approve your first FAQs, and embed the widget today.</p>
-    <a class="btn" href="https://github.com/shubhamgautambagde/ai-customer-support-chatbot">Open the GitHub repository</a>
+    <a class="btn" href="https://github.com/shubhamgautambagde/ai-customer-support-chatbot">Open the GitHub repository</a> <a class="btn ghost" href="#live-demo">Try the live demo</a>
   </div></div>
 </section>
 </main>
@@ -344,6 +404,7 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
 <footer>
   <div class="wrap foot">
     <span><strong style="color:var(--ink)">SupportBot</strong> — AI Customer Support Chatbot · Core PHP + MySQL, no framework.</span>
+    <span class="foot-links"><a href="#live-demo">Live demo</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#top">Back to top</a></span>
     <span><a href="https://github.com/shubhamgautambagde/ai-customer-support-chatbot">github.com/shubhamgautambagde/ai-customer-support-chatbot</a></span>
   </div>
 </footer>
@@ -387,6 +448,9 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
      answer:"Honest limit: password-reset email is not wired up yet. Add SMTP or an email provider in your deployment before relying on self-service resets for your team.",
      keywords:["password","reset","forgot","login help","sign in"]}
   ];
+  DEFAULT_FAQS.push({title:"Delivery time",question:"How long does delivery take?",
+     answer:"Standard delivery takes 3–5 business days in this sample knowledge base, and tracking is shared by email once your order ships. In the real product you approve your own delivery policy as an FAQ.",
+     keywords:["delivery","delivery time","shipping","how long does delivery","track my order","tracking"]});
   var SAMPLE_QUESTIONS=[
     "What are your prices?",
     "How do refunds work?",
@@ -448,7 +512,7 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
   var kbCount=document.getElementById("kbCount");
 
   function scrollChat(){chat.scrollTop=chat.scrollHeight;}
-  function addMsg(text,cls,citeText){
+  function addMsg(text,cls,citeText,withFeedback){
     var d=document.createElement("div");
     d.className="msg "+cls;
     d.textContent=text;
@@ -458,6 +522,28 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
       c.textContent=citeText;
       d.appendChild(c);
     }
+    if(withFeedback){
+      var row=document.createElement("div");
+      row.className="feedback-row";
+      ["Helpful","Not helpful"].forEach(function(label){
+        var b=document.createElement("button");
+        b.type="button";b.className="fb-btn";b.textContent=label;
+        b.addEventListener("click",function(){
+          row.querySelectorAll(".fb-btn").forEach(function(x){x.disabled=true;});
+          var note=document.createElement("span");
+          note.className="fb-note";
+          note.textContent="Thanks — feedback recorded in this browser demo.";
+          row.appendChild(note);
+          try{
+            var counts=JSON.parse(window.localStorage.getItem("supportbot_demo_feedback_v1")||"{}");
+            counts[label]=(counts[label]||0)+1;
+            window.localStorage.setItem("supportbot_demo_feedback_v1",JSON.stringify(counts));
+          }catch(e){}
+        });
+        row.appendChild(b);
+      });
+      d.appendChild(row);
+    }
     chat.appendChild(d);
     scrollChat();
     return d;
@@ -465,12 +551,22 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
   function renderEscalations(){
     escList.textContent="";
     escEmpty.style.display=escalations.length?"none":"";
-    escalations.slice().reverse().forEach(function(item){
+    escalations.map(function(item,idx){return{item:item,idx:idx};}).reverse().forEach(function(entry){
       var li=document.createElement("li");
-      li.textContent=item.question;
+      li.textContent=entry.item.question;
       var small=document.createElement("small");
-      small.textContent="Escalated to human agent · "+item.time;
+      small.textContent="Escalated to human agent · "+entry.item.time;
       li.appendChild(small);
+      var resolve=document.createElement("button");
+      resolve.type="button";resolve.className="resolve-btn";resolve.textContent="Resolve as agent";
+      resolve.addEventListener("click",function(){
+        var done=escalations.splice(entry.idx,1)[0];
+        save(ESC_KEY,escalations);
+        renderEscalations();
+        addMsg("Agent resolved the escalation: \""+(done?done.question:"")+"\" — in the real product the agent reply is saved in the visitor thread.","sys");
+        document.getElementById("live-demo").scrollIntoView({behavior:"smooth"});
+      });
+      li.appendChild(resolve);
       escList.appendChild(li);
     });
   }
@@ -480,7 +576,11 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
     kbList.textContent="";
     faqs.forEach(function(faq){
       var li=document.createElement("li");
-      li.textContent=faq.title+(faq.custom?" (added by you)":"");
+      var b=document.createElement("button");
+      b.type="button";
+      b.textContent=faq.title+(faq.custom?" (added by you)":"")+" — tap to ask";
+      b.addEventListener("click",function(){goDemo();ask(faq.question);});
+      li.appendChild(b);
       kbList.appendChild(li);
     });
   }
@@ -507,9 +607,9 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
       typing.remove();
       var hit=findAnswer(q,allFaqs());
       if(hit){
-        addMsg(hit.faq.answer,"bot","Source: "+hit.faq.title+" FAQ (approved)");
+        addMsg(hit.faq.answer,"bot","Source: "+hit.faq.title+" FAQ (approved)",true);
       }else{
-        addMsg(ESCALATION_MESSAGE,"esc-msg","No approved FAQ matched → agent inbox");
+        addMsg(ESCALATION_MESSAGE,"esc-msg","No approved FAQ matched → agent inbox",true);
         escalations.push({question:q,time:new Date().toLocaleString()});
         save(ESC_KEY,escalations);
         renderEscalations();
@@ -568,19 +668,209 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
   renderKb();
   renderEscalations();
 
-  /* Hero preview chips (illustrative) */
+  /* ---- Cross-section actions: every card/button activates a real tool ---- */
+  function flashPanel(id){
+    var el=document.getElementById(id);
+    if(!el){return;}
+    el.scrollIntoView({behavior:"smooth",block:"center"});
+    el.classList.add("flash");
+    setTimeout(function(){el.classList.remove("flash");},1600);
+  }
+  function goDemo(){document.getElementById("live-demo").scrollIntoView({behavior:"smooth"});}
+  function doAction(action){
+    if(action==="add-faq"){flashPanel("faqPanel");setTimeout(function(){document.getElementById("faqQuestion").focus();},500);}
+    else if(action==="citations"||action==="feedback"){goDemo();ask("What are your prices?");}
+    else if(action==="inbox"){flashPanel("escPanel");}
+    else if(action==="kb"){flashPanel("kbPanel");}
+    else if(action==="embed"){flashPanel("embedPanel");setTimeout(copyEmbed,550);}
+    else if(action==="embed-ask"){goDemo();ask("How do I add the chat widget to my website?");}
+    else if(action==="teams"){goDemo();ask("How many team members can use it?");}
+    else if(action==="setup"){goDemo();ask("What hosting do I need for setup?");}
+    else if(action==="ai-key"){goDemo();ask("Do I need an AI API key?");}
+    else if(action==="escalate"){goDemo();ask("Do you offer gift wrapping?");}
+  }
+  document.querySelectorAll("[data-action]").forEach(function(el){
+    el.addEventListener("click",function(){doAction(el.dataset.action);});
+  });
+  document.querySelectorAll("[data-ask]").forEach(function(el){
+    el.addEventListener("click",function(){goDemo();ask(el.dataset.ask);});
+  });
+
+  /* Mobile menu */
+  var menuBtn=document.getElementById("menuBtn");
+  var navLinks=document.getElementById("navLinks");
+  menuBtn.addEventListener("click",function(){
+    var open=navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded",open?"true":"false");
+    menuBtn.textContent=open?"Close":"Menu";
+  });
+  navLinks.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click",function(){
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded","false");
+      menuBtn.textContent="Menu";
+    });
+  });
+
+  /* Hero inbox tickets */
+  var TICKETS=[
+    {question:"My parcel arrived damaged. Can I get a refund?",agent:"Hi, I am Priya from support. I can see your order details — let me sort the refund for you.",
+     thread:[["visitor","My parcel arrived damaged. Can I get a refund?"],["bot","I don’t have an approved answer for damaged-item refunds, so I’ve passed this to a human agent with our full conversation.","Confidence below threshold → escalated, never guessed"],["agent","Hi, I’m Priya from support. I can see your order details — let me sort the refund for you."]],
+     meta:"Agent reply saved in-thread · visitor feedback tracked per answer"},
+    {question:"How long does delivery take?",agent:"Adding one detail: tracking is shared by email once your order ships.",
+     thread:[["visitor","How long does delivery take to my city?"],["bot","Standard delivery takes 3–5 business days, and tracking is shared by email once your order ships.","Source: Delivery time FAQ (approved)"]],
+     meta:"Answered by the bot with a citation · no agent needed"},
+    {question:"What are your prices and plans?",agent:"I can move you to Starter (₹999/month) — plan changes are recorded as requests until a payment gateway is connected, so nothing is charged yet.",
+     thread:[["visitor","I want to change my plan. What are my options?"],["bot","Free is ₹0/month, Starter is ₹999/month, and Growth is ₹2,499/month in the sample plans.","Source: Pricing and plans FAQ (approved)"],["agent","I can help with the switch — tell me which plan you want."]],
+     meta:"Open · agent replying in-thread"},
+    {question:"How does password reset work?",agent:"Honest note: password-reset email needs SMTP setup in your deployment; until then an admin can help you regain access.",
+     thread:[["visitor","I forgot my password. How do I reset it?"],["bot","Password-reset email is not wired up yet — add SMTP or an email provider before relying on self-service resets.","Source: Password reset email FAQ (approved)"]],
+     meta:"Resolved · visitor marked the answer helpful"}
+  ];
+  var currentTicket=0;
+  var inboxThread=document.getElementById("inboxThread");
+  var agentReplyBtn=document.getElementById("agentReply");
+  function renderTicket(idx){
+    currentTicket=idx;
+    document.querySelectorAll("[data-ticket]").forEach(function(t){
+      var on=Number(t.dataset.ticket)===idx;
+      t.classList.toggle("active",on);
+      t.setAttribute("aria-pressed",on?"true":"false");
+    });
+    inboxThread.textContent="";
+    TICKETS[idx].thread.forEach(function(m){
+      var d=document.createElement("div");
+      d.className="msg "+m[0];d.textContent=m[1];
+      if(m[2]){var c=document.createElement("span");c.className="cite";c.textContent=m[2];d.appendChild(c);}
+      inboxThread.appendChild(d);
+    });
+    var meta=document.createElement("span");
+    meta.className="meta";meta.textContent=TICKETS[idx].meta;
+    inboxThread.appendChild(meta);
+    agentReplyBtn.disabled=false;
+    agentReplyBtn.textContent="Reply as agent";
+  }
+  document.querySelectorAll("[data-ticket]").forEach(function(t){
+    t.addEventListener("click",function(){renderTicket(Number(t.dataset.ticket));});
+  });
+  document.getElementById("inboxOpen").addEventListener("click",function(){
+    goDemo();ask(TICKETS[currentTicket].question);
+  });
+  agentReplyBtn.addEventListener("click",function(){
+    var d=document.createElement("div");
+    d.className="msg agent";d.textContent=TICKETS[currentTicket].agent;
+    inboxThread.appendChild(d);
+    agentReplyBtn.disabled=true;
+    agentReplyBtn.textContent="Agent reply sent";
+  });
+
+  /* Pricing selection with honest summary */
+  var PLANS={
+    free:{name:"Free",price:"₹0/month",detail:"200 bot messages/month and 1 team seat, with approved knowledge, citations, agent inbox, and feedback."},
+    starter:{name:"Starter",price:"₹999/month",detail:"2,000 bot messages/month and 3 team seats, with the embed widget, allowed domains, and optional LLM rephrasing using your own key."},
+    growth:{name:"Growth",price:"₹2,499/month",detail:"10,000 bot messages/month and 10 team seats, with roles, audit log, data export, and confidence threshold control."}
+  };
+  function selectPlan(key){
+    var plan=PLANS[key];
+    if(!plan){return;}
+    document.querySelectorAll(".plan-btn").forEach(function(b){
+      var on=b.dataset.plan===key;
+      b.setAttribute("aria-pressed",on?"true":"false");
+      b.textContent=(on?"Selected: ":"Select ")+PLANS[b.dataset.plan].name;
+      b.closest(".price-card").classList.toggle("selected",on);
+    });
+    var box=document.getElementById("planSummary");
+    box.textContent="";
+    var h=document.createElement("h3");
+    h.textContent="Selected plan: "+plan.name+" — "+plan.price;
+    var p=document.createElement("p");
+    p.textContent=plan.detail+" Honest summary: this is a sample plan for your own self-hosted deployment. No payment is taken here, no payment gateway is integrated yet, and plan changes in the real app are recorded as requests — nothing is charged or faked as paid. Next step: get the code, install it on your hosting, and set this plan in the plans table.";
+    var actions=document.createElement("div");
+    actions.className="panel-actions";
+    var code=document.createElement("a");
+    code.className="btn small";
+    code.href="https://github.com/shubhamgautambagde/ai-customer-support-chatbot";
+    code.textContent="Get the code for "+plan.name;
+    var tryBtn=document.createElement("button");
+    tryBtn.type="button";tryBtn.className="btn ghost small";
+    tryBtn.textContent="Ask the demo bot about pricing";
+    tryBtn.addEventListener("click",function(){goDemo();ask("What are your prices and plans?");});
+    actions.appendChild(code);actions.appendChild(tryBtn);
+    box.appendChild(h);box.appendChild(p);box.appendChild(actions);
+    try{window.localStorage.setItem("supportbot_demo_plan_v1",key);}catch(e){}
+  }
+  document.querySelectorAll(".plan-btn").forEach(function(b){
+    b.addEventListener("click",function(){selectPlan(b.dataset.plan);});
+  });
+
+  /* Copy embed snippet */
+  function copyEmbed(){
+    var text=document.getElementById("embedCode").textContent.trim();
+    var msg=document.getElementById("embedMsg");
+    function done(ok){
+      msg.className="form-msg "+(ok?"ok":"err");
+      msg.textContent=ok?"Embed code copied. Replace the domain, workspace, and signed token with values from your own deployment before using it.":"Copy failed in this browser — select the snippet text above and copy it manually.";
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){done(true);},function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();
+      var ok=false;
+      try{ok=document.execCommand("copy");}catch(e){}
+      ta.remove();done(ok);
+    }
+  }
+  document.getElementById("copyEmbed").addEventListener("click",copyEmbed);
+
+  /* Hero preview chips + input (real answers from the same knowledge base) */
   var heroBody=document.getElementById("chatBody");
   document.querySelectorAll(".widget .chip").forEach(function(chip){
     chip.addEventListener("click",function(){
       var q=document.createElement("div");q.className="msg visitor";q.textContent=chip.dataset.q;heroBody.appendChild(q);
       var t=document.createElement("span");t.className="typing";t.innerHTML="<i></i><i></i><i></i>";heroBody.appendChild(t);
+      heroBody.scrollTop=heroBody.scrollHeight;
       setTimeout(function(){
         t.remove();
         var a=document.createElement("div");a.className="msg bot";a.textContent=chip.dataset.a;
         var c=document.createElement("span");c.className="cite";c.textContent=chip.dataset.c;a.appendChild(c);
         heroBody.appendChild(a);
+        heroBody.scrollTop=heroBody.scrollHeight;
+        if(!findAnswer(chip.dataset.q,allFaqs())){
+          escalations.push({question:chip.dataset.q,time:new Date().toLocaleString()});
+          save(ESC_KEY,escalations);renderEscalations();
+        }
       },700);
     });
+  });
+
+  document.getElementById("heroForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var heroInput=document.getElementById("heroInput");
+    var q=heroInput.value.trim();
+    if(!q){return;}
+    heroInput.value="";
+    var qEl=document.createElement("div");qEl.className="msg visitor";qEl.textContent=q;heroBody.appendChild(qEl);
+    var t=document.createElement("span");t.className="typing";t.innerHTML="<i></i><i></i><i></i>";heroBody.appendChild(t);
+    heroBody.scrollTop=heroBody.scrollHeight;
+    setTimeout(function(){
+      t.remove();
+      var hit=findAnswer(q,allFaqs());
+      var a=document.createElement("div");
+      a.className="msg bot";
+      a.textContent=hit?hit.faq.answer:ESCALATION_MESSAGE;
+      var c=document.createElement("span");c.className="cite";
+      c.textContent=hit?("Source: "+hit.faq.title+" FAQ (approved)"):"No approved FAQ matched → agent inbox (see escalations below)";
+      a.appendChild(c);
+      heroBody.appendChild(a);
+      heroBody.scrollTop=heroBody.scrollHeight;
+      if(!hit){
+        escalations.push({question:q,time:new Date().toLocaleString()});
+        save(ESC_KEY,escalations);renderEscalations();
+      }
+    },600);
   });
 
   if("IntersectionObserver" in window){
@@ -593,7 +883,7 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
   }
 
   /* Exposed for headless tests */
-  window.SupportBotDemo={findAnswer:findAnswer,scoreFaq:scoreFaq,DEFAULT_FAQS:DEFAULT_FAQS,ESCALATION_MESSAGE:ESCALATION_MESSAGE};
+  window.SupportBotDemo={findAnswer:findAnswer,scoreFaq:scoreFaq,DEFAULT_FAQS:DEFAULT_FAQS,ESCALATION_MESSAGE:ESCALATION_MESSAGE,ask:ask,doAction:doAction,selectPlan:selectPlan,copyEmbed:copyEmbed,renderTicket:renderTicket};
 })();
 </script>
 </body>
