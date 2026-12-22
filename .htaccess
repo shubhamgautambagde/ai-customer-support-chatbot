@@ -1,0 +1,5 @@
+# If document root cannot point to public/, route everything there and block private dirs.
+RewriteEngine On
+RewriteRule ^(app|config|database|storage|tests|docs)/ - [F,L]
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]

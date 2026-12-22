@@ -1,0 +1,41 @@
+:root{--brand:#2563eb;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;--danger:#dc2626}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;align-items:center;gap:16px;padding:14px 22px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-weight:800;font-size:20px;color:var(--ink)}.wsname{color:var(--muted);font-size:14px}.topright{margin-left:auto;display:flex;gap:14px;align-items:center}
+.shell{display:flex;max-width:1200px;margin:0 auto;min-height:70vh}
+.side{width:210px;padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+.side a{padding:9px 12px;border-radius:8px;color:var(--ink)}.side a:hover{background:#eef2ff;text-decoration:none}
+main{flex:1;padding:26px 22px;min-width:0}
+footer{text-align:center;color:var(--muted);padding:22px;font-size:14px}
+.hero{max-width:760px;padding:36px 0}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.stat span{display:block;font-size:32px;font-weight:800;color:var(--brand)}
+.price{font-size:28px;font-weight:800}.muted{color:var(--muted)}
+.btn{display:inline-block;background:var(--brand);color:#fff;border:0;padding:11px 20px;border-radius:9px;cursor:pointer;font-size:15px}
+.btn:hover{opacity:.92;text-decoration:none}.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.btn.small{padding:7px 13px;font-size:14px}.btn.danger{background:var(--danger)}
+.linklike{background:none;border:0;color:var(--muted);cursor:pointer;padding:9px 12px;text-align:left;font-size:15px}
+.form{max-width:560px;display:flex;flex-direction:column;gap:14px;margin:16px 0}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+label.check{flex-direction:row;align-items:center}
+input,textarea,select{padding:11px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff;width:100%}
+input[type=checkbox]{width:auto}input:focus,textarea:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0;display:block;overflow-x:auto}
+th,td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}td:last-child{white-space:normal}
+.badge{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#e2e8f0}
+.b-approved,.b-resolved{background:#dcfce7}.b-draft,.b-open{background:#fef9c3}.b-pending,.b-escalated{background:#fee2e2}
+.flash{padding:13px 16px;border-radius:10px;background:#dcfce7;margin-bottom:16px}.flash.err{background:#fee2e2}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:26px;text-align:center;color:var(--muted);background:#fff;margin:14px 0}
+.inline{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+.msgs{display:flex;flex-direction:column;gap:10px;padding:14px;overflow-y:auto}
+.msgs.big{background:#fff;border:1px solid var(--line);border-radius:12px;max-height:520px}
+.msg{max-width:82%;padding:10px 14px;border-radius:14px;background:#eef2ff;align-self:flex-start;overflow-wrap:anywhere}
+.msg.visitor,.msg.user{background:var(--brand);color:#fff;align-self:flex-end}
+.msg.agent{background:#dcfce7}.cite{font-size:12px;color:var(--muted);margin-top:5px}
+.msg.visitor .cite{color:#dbeafe}.fb button{background:none;border:0;cursor:pointer;font-size:15px}
+.widgetbody{margin:0}.widget{display:flex;flex-direction:column;height:100vh;background:#fff}
+.widgethead{background:var(--brand);color:#fff;padding:14px 16px;font-weight:700}
+.widget .msgs{flex:1}#chatform{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+@media(max-width:760px){.shell{flex-direction:column}.side{width:auto;flex-direction:row;overflow-x:auto;padding:10px}.side a{white-space:nowrap}main{padding:18px 14px}}

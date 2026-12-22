@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Customer Support Chatbot — Answers from approved knowledge</title>
+<meta name="description" content="A self-hosted PHP and MySQL support chatbot that answers only from admin-approved knowledge, cites sources, and escalates uncertain cases to agents.">
+<style>
+:root{--ink:#0b2233;--muted:#5b7285;--teal:#0d9488;--cyan:#06b6d4;--blue:#2563eb;--mint:#ccfbf1;--bg:#f4fbfb;--card:#fff;--line:#d9ecec;--navy:#06202e;--radius:20px;--shadow:0 24px 60px rgba(6,60,80,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 14px;z-index:99;border-radius:8px}
+/* nav */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(244,251,251,.78);border-bottom:1px solid rgba(13,148,136,.14)}
+nav{display:flex;align-items:center;gap:26px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.02em;text-decoration:none}
+.logo-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--blue));display:grid;place-items:center;box-shadow:0 10px 24px rgba(13,148,136,.35)}
+.logo-mark svg{width:21px;height:21px}
+.nav-links{display:flex;gap:22px;margin-left:auto}.nav-links a{text-decoration:none;color:var(--muted);font-weight:650;font-size:.95rem}.nav-links a:hover{color:var(--teal)}
+.btn{display:inline-block;text-decoration:none;font-weight:750;padding:12px 22px;border-radius:999px;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;box-shadow:0 12px 28px rgba(13,148,136,.32);transition:transform .2s,box-shadow .2s;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(13,148,136,.4)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.small{padding:9px 18px;font-size:.92rem}
+/* banner */
+.banner{background:linear-gradient(90deg,#083344,#0f766e);color:#e0fdfa;text-align:center;padding:10px 18px;font-size:.92rem}
+.banner strong{color:#5eead4}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 85% -10%,rgba(6,182,212,.35),transparent 60%),radial-gradient(700px 420px at -10% 20%,rgba(13,148,136,.28),transparent 60%),linear-gradient(160deg,#06202e 0%,#07304a 55%,#0b3b4f 100%);color:#eafcff}
+.hero::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:60%;background:radial-gradient(closest-side,rgba(45,212,191,.22),transparent);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr 1.1fr;gap:48px;align-items:center;padding:72px 0 84px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(45,212,191,.14);border:1px solid rgba(94,234,212,.4);color:#99f6e4;padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 0 0 rgba(45,212,191,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
+h1{font-size:clamp(2.3rem,5vw,3.7rem);line-height:1.06;letter-spacing:-.03em;margin:20px 0 18px}
+.grad{background:linear-gradient(90deg,#5eead4,#22d3ee,#93c5fd,#5eead4);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.lede{color:#b9d9e4;font-size:1.13rem;max-width:34rem;margin:0 0 28px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}.hero .btn.ghost{background:rgba(255,255,255,.08);color:#eafcff;border-color:rgba(255,255,255,.25)}
+.hero-points{display:flex;gap:20px;flex-wrap:wrap;margin-top:26px;color:#9fd8d2;font-size:.92rem;font-weight:650}
+.hero-points span::before{content:"✓ ";color:#2dd4bf;font-weight:900}
+/* mockup */
+.stage{position:relative;min-height:520px}
+.inbox{position:absolute;right:0;top:0;width:min(560px,100%);background:#fff;color:var(--ink);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.inbox-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:800}
+.dot{width:11px;height:11px;border-radius:50%}.inbox-head small{margin-left:auto;color:var(--muted);font-weight:650}
+.inbox-body{display:grid;grid-template-columns:1fr 1.25fr}
+.tickets{border-right:1px solid var(--line);padding:12px;display:grid;gap:8px;align-content:start}
+.ticket{padding:11px 12px;border-radius:13px;border:1px solid transparent}
+.ticket.active{background:#ecfdf9;border-color:#99f6e4}
+.ticket b{display:block;font-size:.88rem}.ticket span{color:var(--muted);font-size:.78rem}
+.pill{display:inline-block;font-size:.68rem;font-weight:850;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;vertical-align:2px}
+.pill.esc{background:#fef3c7;color:#92400e}.pill.ok{background:var(--mint);color:#065f46}.pill.open{background:#dbeafe;color:#1e40af}
+.thread{padding:16px;display:grid;gap:10px;align-content:start;background:linear-gradient(180deg,#f8fdfd,#fff)}
+.msg{max-width:92%;padding:10px 13px;border-radius:16px;font-size:.88rem;line-height:1.45}
+.msg.visitor{background:#e0f2fe;justify-self:end;border-bottom-right-radius:5px}
+.msg.bot{background:#ecfdf9;border:1px solid #ccfbf1;border-bottom-left-radius:5px}
+.msg.agent{background:#eff6ff;border:1px solid #dbeafe;border-bottom-left-radius:5px}
+.cite{display:block;margin-top:7px;font-size:.74rem;color:var(--teal);font-weight:750}
+.meta{font-size:.74rem;color:var(--muted)}
+.typing{display:inline-flex;gap:4px;padding:10px 13px;background:#f1f5f9;border-radius:16px;border-bottom-left-radius:5px;width:max-content}
+.typing i{width:7px;height:7px;border-radius:50%;background:#94a3b8;animation:bounce 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.widget{position:absolute;left:0;bottom:0;width:min(330px,88%);background:#fff;color:var(--ink);border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.35);overflow:hidden;border:1px solid rgba(255,255,255,.5)}
+.widget-head{background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;padding:15px 18px}
+.widget-head b{display:block}.widget-head span{font-size:.8rem;opacity:.88}
+.widget-body{padding:15px;display:grid;gap:9px;min-height:150px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 15px 15px}
+.chip{border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;font-weight:700;font-size:.8rem;padding:7px 12px;border-radius:999px;cursor:pointer}
+.chip:hover{background:var(--mint)}
+.badge{position:absolute;z-index:3;background:rgba(255,255,255,.94);color:var(--ink);border-radius:14px;padding:10px 14px;box-shadow:0 16px 40px rgba(0,0,0,.28);font-size:.82rem;font-weight:750;display:flex;gap:9px;align-items:center;animation:float 5s ease-in-out infinite}
+.badge small{display:block;color:var(--muted);font-weight:600}
+.badge svg{width:20px;height:20px;flex:none}
+.badge.b1{top:-16px;left:6%}.badge.b2{bottom:38%;right:-8px;animation-delay:1.4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+/* sections */
+section{padding:82px 0}.section-head{max-width:44rem;margin:0 auto 44px;text-align:center}
+.kicker{color:var(--teal);font-weight:850;letter-spacing:.09em;text-transform:uppercase;font-size:.8rem}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:-.025em;line-height:1.12;margin:10px 0 12px}
+.section-head p{color:var(--muted);margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#99f6e4}
+.icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#ecfdf9,#e0f2fe);margin-bottom:16px}
+.icon svg{width:26px;height:26px}
+.card h3{margin:0 0 8px;font-size:1.12rem}.card p{margin:0;color:var(--muted);font-size:.96rem}
+/* steps */
+.steps{background:linear-gradient(180deg,#ecfdf9,#f4fbfb)}
+.step-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative}
+.step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-weight:850;margin-bottom:14px;box-shadow:0 10px 22px rgba(13,148,136,.3)}
+.step h3{margin:0 0 7px;font-size:1.05rem}.step p{margin:0;color:var(--muted);font-size:.94rem}
+code{background:#ecfdf9;border:1px solid #ccfbf1;padding:1px 7px;border-radius:7px;font-size:.88em}
+/* pricing */
+.price-card{text-align:left;position:relative}
+.price-card.popular{background:linear-gradient(170deg,#07304a,#0b4a5e);color:#eafcff;border-color:transparent;transform:scale(1.04);box-shadow:var(--shadow)}
+.price-card.popular p,.price-card.popular li{color:#b9d9e4}
+.tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--teal),var(--cyan));color:#fff;font-size:.74rem;font-weight:850;letter-spacing:.07em;text-transform:uppercase;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.amount{font-size:2.5rem;font-weight:880;letter-spacing:-.03em;margin:8px 0 2px}.amount small{font-size:.95rem;font-weight:650;color:var(--muted)}
+.popular .amount small{color:#9fd8d2}
+.price-card ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:10px}
+.price-card li{color:var(--muted);font-size:.95rem}.price-card li::before{content:"✓ ";color:var(--teal);font-weight:900}
+.popular li::before{color:#2dd4bf}
+.note{text-align:center;color:var(--muted);font-size:.92rem;margin-top:26px}
+/* faq */
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+details+details{margin-top:14px}
+summary{font-weight:780;cursor:pointer}details p{color:var(--muted);margin:10px 0 2px;font-size:.95rem}
+.limits{background:#fffbeb;border:1px solid #fde68a;border-radius:var(--radius);padding:28px}
+.limits h3{margin:0 0 12px}.limits ul{margin:0;padding-left:20px;color:#78550a;display:grid;gap:9px;font-size:.95rem}
+/* cta + footer */
+.cta{background:radial-gradient(700px 340px at 80% 0%,rgba(6,182,212,.4),transparent 60%),linear-gradient(150deg,#06202e,#0b4a5e);color:#eafcff;border-radius:28px;padding:56px 40px;text-align:center}
+.cta p{color:#b9d9e4;max-width:36rem;margin:0 auto 26px}
+footer{padding:44px 0 54px;color:var(--muted);font-size:.93rem}
+.foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:28px}
+footer a{color:var(--teal);font-weight:700;text-decoration:none}
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr;padding:52px 0 64px}.stage{min-height:560px;max-width:600px}.grid3{grid-template-columns:1fr 1fr}.step-grid{grid-template-columns:1fr 1fr}.price-card.popular{transform:none}.nav-links{display:none}}
+@media(max-width:620px){.grid3,.step-grid,.faq-grid{grid-template-columns:1fr}.stage{min-height:640px}.inbox-body{grid-template-columns:1fr}.tickets{display:none}.widget{width:100%}.badge.b2{right:0;bottom:46%}.cta{padding:42px 22px}section{padding:60px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner"><strong>Static demo:</strong> this page previews the product. The full PHP + MySQL app needs your own hosting and does not run on GitHub Pages.</div>
+<header>
+  <div class="wrap"><nav aria-label="Main">
+    <a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg></span>SupportBot</a>
+    <div class="nav-links">
+      <a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </div>
+    <a class="btn small" href="https://github.com/shubhamgautambagde/ai-customer-support-chatbot">Get the code</a>
+  </nav></div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><i></i> Self-hosted · PHP + MySQL</span>
+      <h1>Support answers from <span class="grad">approved knowledge.</span> Humans for everything else.</h1>
+      <p class="lede">Your bot answers routine questions using only knowledge your team approved, cites its source, says “I don’t know” instead of guessing, and hands uncertain cases to agents with full context.</p>
+      <div class="hero-cta">
+        <a class="btn" href="https://github.com/shubhamgautambagde/ai-customer-support-chatbot">View on GitHub</a>
+        <a class="btn ghost" href="#pricing">See pricing</a>
+      </div>
+      <div class="hero-points"><span>No AI key required</span><span>One embed snippet</span><span>Agent inbox built in</span></div>
+    </div>
+
+    <div class="stage" aria-label="Product preview: agent inbox and chat widget with sample data">
+      <div class="badge b1"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Approved knowledge only<small>Drafts never reach customers</small></span></div>
+      <div class="inbox">
+        <div class="inbox-head"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span>&nbsp;Agent inbox <small>Sample data</small></div>
+        <div class="inbox-body">
+          <div class="tickets">
+            <div class="ticket active"><b>Refund for damaged item</b><span class="pill esc">Escalated</span> <span>low confidence</span></div>
+            <div class="ticket"><b>Delivery time to my city?</b><span class="pill ok">Answered</span> <span>with citation</span></div>
+            <div class="ticket"><b>Change my plan</b><span class="pill open">Open</span> <span>agent replying</span></div>
+            <div class="ticket"><b>Password reset help</b><span class="pill ok">Resolved</span> <span>feedback received</span></div>
+          </div>
+          <div class="thread">
+            <div class="msg visitor">My parcel arrived damaged. Can I get a refund?</div>
+            <div class="msg bot">I don’t have an approved answer for damaged-item refunds, so I’ve passed this to a human agent with our full conversation.<span class="cite">Confidence below threshold → escalated, never guessed</span></div>
+            <div class="msg agent">Hi, I’m Priya from support. I can see your order details — let me sort the refund for you.</div>
+            <span class="meta">Agent reply saved in-thread · visitor feedback tracked per answer</span>
+            <span class="typing" aria-label="Agent is typing"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+      </div>
+      <div class="badge b2"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg><span>Every answer cited<small>Source shown to the visitor</small></span></div>
+      <div class="widget">
+        <div class="widget-head"><b>Support Assistant</b><span>Typically answers from approved FAQs</span></div>
+        <div class="widget-body" id="chatBody" aria-live="polite">
+          <div class="msg bot">Hi! Ask me about delivery, returns, or plans. Try a sample question below.</div>
+        </div>
+        <div class="chips">
+          <button class="chip" type="button" data-q="How long does delivery take?" data-a="Standard delivery takes 3–5 business days, and tracking is shared by email once your order ships." data-c="Source: Delivery FAQ (approved)">Delivery time?</button>
+          <button class="chip" type="button" data-q="Do you offer gift wrapping?" data-a="I don’t have an approved answer for that yet, so I’d escalate this to a human agent instead of guessing." data-c="Below confidence threshold → agent inbox">Gift wrapping?</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="kicker">Features</span><h2>Grounded answers, graceful handoffs</h2><p>Everything runs on your own PHP hosting — your knowledge, your conversations, your database.</p></div>
+    <div class="grid3">
+      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><h3>Approved knowledge base</h3><p>Add FAQs or upload txt, md, and csv files. Entries start as drafts and only approved knowledge can ever be retrieved.</p></article>
+      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Citations + confidence</h3><p>Answers cite their source. Below your confidence threshold the bot escalates instead of inventing an answer.</p></article>
+      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></div><h3>Agent inbox</h3><p>Escalations arrive with full conversation context. Agents reply, resolve, or delete from one inbox.</p></article>
+      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><h3>Embed anywhere</h3><p>One script tag adds the chat widget to your site, locked to your allowed domains with a signed token you can rotate.</p></article>
+      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Teams &amp; workspaces</h3><p>Owner, admin, agent, and viewer roles per workspace, with every query scoped to the workspace for tenant isolation.</p></article>
+      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></div><h3>Feedback &amp; usage</h3><p>Visitors rate each bot answer. Dashboard, feedback views, plan quotas, data export, and an audit log close the loop.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="steps" id="how">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="kicker">How it works</span><h2>From install to first answer</h2><p>No framework and no AI key needed — core PHP with PDO prepared statements, CSRF protection, and encrypted storage for optional LLM keys.</p></div>
+    <div class="step-grid">
+      <article class="step reveal"><h3>Install on your hosting</h3><p>Upload to PHP 8.3+ hosting, point the document root at <code>public/</code>, copy <code>config.example.php</code>, and connect MySQL 8. Tables auto-create.</p></article>
+      <article class="step reveal"><h3>Add &amp; approve knowledge</h3><p>Register to create a workspace, add FAQs or upload documents, review them, and approve what the bot may use.</p></article>
+      <article class="step reveal"><h3>Embed the widget</h3><p>Set your allowed domains, copy the embed snippet into your website, and preview the widget before going live.</p></article>
+      <article class="step reveal"><h3>Answer &amp; escalate</h3><p>Confident answers go out with citations. Uncertain cases land in the agent inbox; feedback shows what to improve.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="kicker">Pricing</span><h2>Simple sample plans in rupees</h2><p>Configurable in the <code>plans</code> table. These are sample defaults for your own deployment, not a hosted service.</p></div>
+    <div class="grid3">
+      <article class="card price-card reveal"><h3>Free</h3><p class="amount">₹0<small>/month</small></p><p>Try it on your own site.</p><ul><li>200 bot messages/month</li><li>1 team seat</li><li>Approved knowledge + citations</li><li>Agent inbox &amp; feedback</li></ul><a class="btn ghost" href="https://github.com/shubhamgautambagde/ai-customer-support-chatbot">Start free</a></article>
+      <article class="card price-card popular reveal"><span class="tag">Most popular</span><h3>Starter</h3><p class="amount">₹999<small>/month</small></p><p>For a growing support queue.</p><ul><li>2,000 bot messages/month</li><li>3 team seats</li><li>Embed widget + allowed domains</li><li>Optional LLM rephrasing (your key)</li></ul><a class="btn" href="https://github.com/shubhamgautambagde/ai-customer-support-chatbot">Get Starter</a></article>
+      <article class="card price-card reveal"><h3>Growth</h3><p class="amount">₹2,499<small>/month</small></p><p>For busier teams and workspaces.</p><ul><li>10,000 bot messages/month</li><li>10 team seats</li><li>Roles, audit log &amp; data export</li><li>Confidence threshold control</li></ul><a class="btn ghost" href="https://github.com/shubhamgautambagde/ai-customer-support-chatbot">Get Growth</a></article>
+    </div>
+    <p class="note">Honest note: no payment gateway is integrated yet — plan changes are recorded as requests and nothing is charged or faked as paid.</p>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:10px">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="kicker">FAQ &amp; honest limits</span><h2>What it does — and what it doesn’t yet</h2></div>
+    <div class="faq-grid">
+      <div class="reveal">
+        <details open><summary>Does the bot make up answers?</summary><p>No. It retrieves only from admin-approved knowledge in that workspace, cites the source, and escalates below the confidence threshold. Drafts and other workspaces’ knowledge are never used.</p></details>
+        <details><summary>Do I need an AI API key?</summary><p>No. Built-in retrieval works without one. Optionally, an OpenAI-compatible LLM can rephrase retrieved answers using your own key, stored encrypted — it still cannot answer beyond the approved sources.</p></details>
+        <details><summary>What do I need to run it?</summary><p>PHP 8.3+ with pdo_mysql, mbstring, openssl, and curl, plus MySQL 8 on your own hosting. A SQLite fallback exists for local demo and development only.</p></details>
+        <details><summary>How do I add it to my website?</summary><p>Copy the embed snippet from Bot &amp; Widget settings and list your allowed domains. The widget token is signed and can be rotated if it leaks.</p></details>
+      </div>
+      <div class="limits reveal">
+        <h3>Before production, know this</h3>
+        <ul>
+          <li><strong>Payments:</strong> no gateway integrated — plan change is a recorded request only.</li>
+          <li><strong>Email:</strong> password-reset email is not wired yet; add SMTP or a provider.</li>
+          <li><strong>Live replies:</strong> agent replies save in-thread; visitor push/email notification is still a TODO.</li>
+          <li><strong>Rate limits:</strong> quota-based in the app; add IP limits at your server or WAF.</li>
+          <li><strong>Legal pages:</strong> privacy, terms, and contact are placeholders for owner review.</li>
+          <li><strong>This demo</strong> is static with sample data — the real app runs on your hosting, not GitHub Pages.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap"><div class="cta reveal">
+    <h2>Give routine questions to the bot.<br>Keep the hard ones human.</h2>
+    <p>Clone the repository, install it on your hosting, approve your first FAQs, and embed the widget today.</p>
+    <a class="btn" href="https://github.com/shubhamgautambagde/ai-customer-support-chatbot">Open the GitHub repository</a>
+  </div></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><strong style="color:var(--ink)">SupportBot</strong> — AI Customer Support Chatbot · Core PHP + MySQL, no framework.</span>
+    <span><a href="https://github.com/shubhamgautambagde/ai-customer-support-chatbot">github.com/shubhamgautambagde/ai-customer-support-chatbot</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var body=document.getElementById('chatBody');
+  document.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      var q=document.createElement('div');q.className='msg visitor';q.textContent=chip.dataset.q;body.appendChild(q);
+      var t=document.createElement('span');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';body.appendChild(t);
+      setTimeout(function(){
+        t.remove();
+        var a=document.createElement('div');a.className='msg bot';a.textContent=chip.dataset.a;
+        var c=document.createElement('span');c.className='cite';c.textContent=chip.dataset.c;a.appendChild(c);
+        body.appendChild(a);
+      },700);
+    });
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  }
+})();
+</script>
+</body>
+</html>
