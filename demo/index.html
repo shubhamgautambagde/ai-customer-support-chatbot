@@ -115,6 +115,40 @@ summary{font-weight:780;cursor:pointer}details p{color:var(--muted);margin:10px 
 footer{padding:44px 0 54px;color:var(--muted);font-size:.93rem}
 .foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:28px}
 footer a{color:var(--teal);font-weight:700;text-decoration:none}
+/* live demo */
+.demo-sec{background:linear-gradient(180deg,#f4fbfb,#ecfdf9)}
+.demo-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.demo-card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.demo-head{background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;padding:18px 22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.demo-head b{font-size:1.05rem}.demo-head span{font-size:.84rem;opacity:.9}
+.demo-head .live-pill{margin-left:auto;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);padding:4px 12px;border-radius:999px;font-size:.76rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.demo-chat{height:400px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,#f8fdfd,#fff)}
+.demo-chat .msg{max-width:88%}
+.msg.esc-msg{background:#fffbeb;border:1px solid #fde68a;border-bottom-left-radius:5px}
+.msg.sys{background:#f1f5f9;border:1px dashed #cbd5e1;color:var(--muted);align-self:center;text-align:center;font-size:.82rem}
+.demo-form{display:flex;gap:10px;padding:16px;border-top:1px solid var(--line);background:#fff}
+.demo-form input[type=text]{flex:1;min-width:0;padding:13px 16px;border:1px solid var(--line);border-radius:999px;font:inherit;font-size:.96rem}
+.demo-form input[type=text]:focus,.faq-form input:focus,.faq-form textarea:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:transparent}
+.demo-side{display:grid;gap:20px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.panel h3{margin:0 0 6px;font-size:1.05rem}.panel p{margin:0 0 14px;color:var(--muted);font-size:.92rem}
+.sample-chips{display:flex;flex-wrap:wrap;gap:8px}
+.faq-form{display:grid;gap:12px}
+.faq-form label{font-weight:700;font-size:.9rem;display:grid;gap:6px}
+.faq-form input,.faq-form textarea{padding:11px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:.95rem;width:100%;resize:vertical}
+.faq-form .hint{font-weight:500;color:var(--muted);font-size:.82rem}
+.form-msg{font-size:.9rem;font-weight:700;min-height:1.2em}
+.form-msg.ok{color:#047857}.form-msg.err{color:#b91c1c}
+.esc-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.esc-list li{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:11px 14px;font-size:.9rem;overflow-wrap:anywhere}
+.esc-list small{display:block;color:#92400e;margin-top:3px}
+.empty-note{color:var(--muted);font-size:.92rem;margin:0}
+.kb-list{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.9rem;color:var(--muted)}
+.kb-list li::before{content:"✓ ";color:var(--teal);font-weight:900}
+.panel-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn.danger-ghost{background:#fff;color:#b91c1c;border:1px solid #fecaca;box-shadow:none}
+@media(max-width:960px){.demo-grid{grid-template-columns:1fr}.demo-chat{height:360px}}
+@media(max-width:620px){.demo-chat{height:340px;padding:16px}.demo-form{flex-wrap:wrap}.demo-form .btn{width:100%}.panel{padding:20px}}
 /* reveal */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
@@ -125,12 +159,12 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="banner"><strong>Static demo:</strong> this page previews the product. The full PHP + MySQL app needs your own hosting and does not run on GitHub Pages.</div>
+<div class="banner"><strong>Interactive browser demo:</strong> the chat below really works in your browser, answering only from sample approved FAQs stored locally — no AI model and no server. The full PHP + MySQL app needs your own hosting and does not run on GitHub Pages.</div>
 <header>
   <div class="wrap"><nav aria-label="Main">
     <a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg></span>SupportBot</a>
     <div class="nav-links">
-      <a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+      <a href="#live-demo">Live demo</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
     </div>
     <a class="btn small" href="https://github.com/shubhamgautambagde/ai-customer-support-chatbot">Get the code</a>
   </nav></div>
@@ -144,7 +178,7 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
       <h1>Support answers from <span class="grad">approved knowledge.</span> Humans for everything else.</h1>
       <p class="lede">Your bot answers routine questions using only knowledge your team approved, cites its source, says “I don’t know” instead of guessing, and hands uncertain cases to agents with full context.</p>
       <div class="hero-cta">
-        <a class="btn" href="https://github.com/shubhamgautambagde/ai-customer-support-chatbot">View on GitHub</a>
+        <a class="btn" href="#live-demo">Try the live demo</a>
         <a class="btn ghost" href="#pricing">See pricing</a>
       </div>
       <div class="hero-points"><span>No AI key required</span><span>One embed snippet</span><span>Agent inbox built in</span></div>
@@ -184,6 +218,56 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
     </div>
   </div>
 </div>
+
+<section class="demo-sec" id="live-demo">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="kicker">Live browser demo</span><h2>Try it: answers only from approved FAQs</h2><p>This chat runs entirely in your browser with keyword matching over a sample knowledge base — no AI model, no server, nothing is sent anywhere. Every answer cites its FAQ source. Ask something outside the knowledge base and it escalates to a human instead of guessing, exactly like the real product.</p></div>
+    <div class="demo-grid">
+      <div class="demo-card reveal">
+        <div class="demo-head"><div><b>Support Assistant</b><br><span>Answers from approved FAQs only · browser demo</span></div><span class="live-pill">Working demo</span></div>
+        <div class="demo-chat" id="demoChat" aria-live="polite" aria-label="Demo chat conversation"></div>
+        <form class="demo-form" id="demoForm">
+          <label class="skip" for="demoInput">Ask a question</label>
+          <input type="text" id="demoInput" placeholder="Ask about pricing, setup, refunds, hours…" autocomplete="off" maxlength="300">
+          <button class="btn" type="submit">Send</button>
+        </form>
+      </div>
+      <div class="demo-side">
+        <div class="panel reveal">
+          <h3>Sample questions</h3>
+          <p>Tap one, or type your own. The last one is deliberately outside the knowledge base.</p>
+          <div class="sample-chips" id="sampleChips"></div>
+        </div>
+        <div class="panel reveal">
+          <h3>Add an FAQ to the knowledge base</h3>
+          <p>Add your own approved answer and the bot can use it immediately. It is saved only in this browser (localStorage).</p>
+          <form class="faq-form" id="faqForm">
+            <label>Question <input type="text" id="faqQuestion" placeholder="e.g. Do you offer gift wrapping?" maxlength="200" required></label>
+            <label>Approved answer <textarea id="faqAnswer" rows="3" placeholder="e.g. Yes — gift wrapping is free on orders over ₹999." maxlength="600" required></textarea></label>
+            <label>Keywords <span class="hint">Comma-separated words visitors might type, e.g. gift, wrapping, wrap</span><input type="text" id="faqKeywords" placeholder="gift, wrapping, wrap" maxlength="200" required></label>
+            <button class="btn" type="submit">Add FAQ and test it</button>
+            <div class="form-msg" id="faqMsg" role="status"></div>
+          </form>
+        </div>
+        <div class="panel reveal">
+          <h3>Escalations to a human agent</h3>
+          <p>Questions with no approved answer are logged here, like the agent inbox in the real product. Saved only in this browser.</p>
+          <ul class="esc-list" id="escList"></ul>
+          <p class="empty-note" id="escEmpty">No escalations yet. Ask something outside the FAQs to see one appear.</p>
+          <div class="panel-actions">
+            <button class="btn ghost small" type="button" id="clearEsc">Clear escalations</button>
+            <button class="btn danger-ghost small" type="button" id="resetDemo">Reset demo data</button>
+          </div>
+        </div>
+        <div class="panel reveal">
+          <h3>Approved knowledge base <span id="kbCount" class="pill ok"></span></h3>
+          <p>The bot may answer only from these entries. Your added FAQs appear here too.</p>
+          <ul class="kb-list" id="kbList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="features">
   <div class="wrap">
@@ -241,7 +325,7 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
           <li><strong>Live replies:</strong> agent replies save in-thread; visitor push/email notification is still a TODO.</li>
           <li><strong>Rate limits:</strong> quota-based in the app; add IP limits at your server or WAF.</li>
           <li><strong>Legal pages:</strong> privacy, terms, and contact are placeholders for owner review.</li>
-          <li><strong>This demo</strong> is static with sample data — the real app runs on your hosting, not GitHub Pages.</li>
+          <li><strong>This demo</strong> chat is browser-only keyword matching over sample FAQs (your additions stay in your browser) — it is not an AI model, and the real app runs on your hosting, not GitHub Pages.</li>
         </ul>
       </div>
     </div>
@@ -266,27 +350,250 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
 
 <script>
 (function(){
-  var body=document.getElementById('chatBody');
-  document.querySelectorAll('.chip').forEach(function(chip){
-    chip.addEventListener('click',function(){
-      var q=document.createElement('div');q.className='msg visitor';q.textContent=chip.dataset.q;body.appendChild(q);
-      var t=document.createElement('span');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';body.appendChild(t);
+  "use strict";
+  /* ---- Approved knowledge base (sample data for this browser demo) ---- */
+  var DEFAULT_FAQS=[
+    {title:"Pricing and plans",question:"What are your prices and plans?",
+     answer:"There are three sample plans: Free at ₹0/month (200 bot messages, 1 team seat), Starter at ₹999/month (2,000 messages, 3 seats), and Growth at ₹2,499/month (10,000 messages, 10 seats). Prices are configurable in your own deployment.",
+     keywords:["price","pricing","cost","how much","plan","plans","starter","growth","free plan","per month","subscription","charge"]},
+    {title:"Refunds and billing",question:"How do refunds and billing work?",
+     answer:"No payment gateway is integrated yet, so plan changes are recorded as requests and nothing is charged or faked as paid. Because no payment is taken in the app today, there is no in-app refund flow — handle any manual payments under your own refund policy.",
+     keywords:["refund","money back","billing","payment","pay","charged","cancel subscription","invoice"]},
+    {title:"Setup and hosting requirements",question:"How do I set it up? What hosting do I need?",
+     answer:"Upload the app to your own PHP 8.3+ hosting (with pdo_mysql, mbstring, openssl, and curl), point the document root at public/, copy config.example.php, and connect MySQL 8. Tables are created automatically. A SQLite fallback exists for local demo and development only.",
+     keywords:["setup","set up","install","hosting","php","mysql","server","requirements","deploy","self-hosted","self hosted"]},
+    {title:"Support hours",question:"What are your support hours?",
+     answer:"In this sample knowledge base, human agents are listed as available Monday to Saturday, 9:00 AM to 6:00 PM IST. Outside those hours, escalated questions wait in the agent inbox until the next working period. In the real product you set your own hours in your approved FAQs.",
+     keywords:["hours","support hours","open","timing","when are you available","working hours","contact hours"]},
+    {title:"Embedding the chat widget",question:"How do I add the chat widget to my website?",
+     answer:"Copy the embed snippet from Bot & Widget settings into your website and list your allowed domains. The widget token is signed and can be rotated if it ever leaks.",
+     keywords:["embed","widget","add to my website","add to website","snippet","script tag","integrate","integration"]},
+    {title:"Approved knowledge base",question:"How does the knowledge base work?",
+     answer:"Add FAQs or upload txt, md, and csv files. Entries start as drafts, and only knowledge your team approves can ever be retrieved — drafts and other workspaces' knowledge are never used to answer visitors.",
+     keywords:["knowledge base","knowledge","faq","faqs","approve","approved","draft","upload documents","train"]},
+    {title:"Escalation to a human agent",question:"What happens when the bot does not know the answer?",
+     answer:"It says so honestly instead of guessing. Below your confidence threshold, the question is escalated to the agent inbox with the full conversation context, and an agent replies in the same thread.",
+     keywords:["escalate","escalation","human","agent","does not know","don't know","unknown","confidence","handoff","hand off"]},
+    {title:"AI key and LLM options",question:"Do I need an AI API key?",
+     answer:"No. Built-in retrieval works without any AI key. Optionally, an OpenAI-compatible LLM can rephrase retrieved answers using your own key, stored encrypted — it still cannot answer beyond the approved sources.",
+     keywords:["ai key","api key","openai","llm","gpt","artificial intelligence","model"]},
+    {title:"Team seats and roles",question:"How many team members can use it?",
+     answer:"Free includes 1 seat, Starter 3 seats, and Growth 10 seats. Each workspace supports owner, admin, agent, and viewer roles, and every query is scoped to its workspace for tenant isolation.",
+     keywords:["team","seats","seat","roles","role","members","users","admin","viewer","workspace"]},
+    {title:"Message limits",question:"What are the monthly message limits?",
+     answer:"Free allows 200 bot messages per month, Starter 2,000, and Growth 10,000. Usage is tracked per workspace, and visitors can rate each bot answer so you can see what to improve.",
+     keywords:["message limit","messages per month","quota","limit","usage","how many messages"]},
+    {title:"Password reset email",question:"How does password reset work?",
+     answer:"Honest limit: password-reset email is not wired up yet. Add SMTP or an email provider in your deployment before relying on self-service resets for your team.",
+     keywords:["password","reset","forgot","login help","sign in"]}
+  ];
+  var SAMPLE_QUESTIONS=[
+    "What are your prices?",
+    "How do refunds work?",
+    "What hosting do I need for setup?",
+    "What are your support hours?",
+    "Do I need an AI API key?",
+    "Do you offer gift wrapping?"
+  ];
+  var ESCALATION_MESSAGE="I don't have approved information on that — escalating to a human agent. Your question has been logged in the escalation list, and an agent would reply in this thread in the real product.";
+  var FAQ_KEY="supportbot_demo_custom_faqs_v1";
+  var ESC_KEY="supportbot_demo_escalations_v1";
+
+  /* ---- Matching logic (pure, testable) ---- */
+  var STOPWORDS={what:1,are:1,the:1,your:1,you:1,how:1,do:1,does:1,i:1,a:1,an:1,to:1,of:1,for:1,is:1,it:1,can:1,my:1,me:1,on:1,in:1,and:1,or:1,with:1,please:1,tell:1,about:1};
+  function normalize(text){
+    return " "+String(text||"").toLowerCase().replace(/[^a-z0-9₹ ]+/g," ").replace(/\s+/g," ").trim()+" ";
+  }
+  function scoreFaq(faq,query){
+    var q=normalize(query),score=0;
+    (faq.keywords||[]).forEach(function(kw){
+      var k=normalize(kw).trim();
+      if(k && q.indexOf(" "+k+" ")!==-1){score+=3;}
+      else if(k && k.indexOf(" ")===-1 && q.indexOf(k)!==-1 && k.length>=5){score+=2;}
+    });
+    var titleWords=normalize(faq.title+" "+faq.question).trim().split(" ");
+    var seen={};
+    titleWords.forEach(function(w){
+      if(w.length>=4 && !STOPWORDS[w] && !seen[w] && q.indexOf(" "+w+" ")!==-1){score+=1;seen[w]=1;}
+    });
+    return score;
+  }
+  function findAnswer(query,faqs){
+    var best=null,bestScore=0;
+    (faqs||[]).forEach(function(faq){
+      var s=scoreFaq(faq,query);
+      if(s>bestScore){bestScore=s;best=faq;}
+    });
+    return bestScore>=3?{faq:best,score:bestScore}:null;
+  }
+
+  /* ---- Storage ---- */
+  function load(key,fallback){
+    try{var raw=window.localStorage.getItem(key);var val=raw?JSON.parse(raw):fallback;return Array.isArray(val)?val:fallback;}
+    catch(e){return fallback;}
+  }
+  function save(key,val){try{window.localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
+  var customFaqs=load(FAQ_KEY,[]);
+  var escalations=load(ESC_KEY,[]);
+  function allFaqs(){return DEFAULT_FAQS.concat(customFaqs);}
+
+  /* ---- UI ---- */
+  var chat=document.getElementById("demoChat");
+  var form=document.getElementById("demoForm");
+  var input=document.getElementById("demoInput");
+  var chipsBox=document.getElementById("sampleChips");
+  var escList=document.getElementById("escList");
+  var escEmpty=document.getElementById("escEmpty");
+  var kbList=document.getElementById("kbList");
+  var kbCount=document.getElementById("kbCount");
+
+  function scrollChat(){chat.scrollTop=chat.scrollHeight;}
+  function addMsg(text,cls,citeText){
+    var d=document.createElement("div");
+    d.className="msg "+cls;
+    d.textContent=text;
+    if(citeText){
+      var c=document.createElement("span");
+      c.className="cite";
+      c.textContent=citeText;
+      d.appendChild(c);
+    }
+    chat.appendChild(d);
+    scrollChat();
+    return d;
+  }
+  function renderEscalations(){
+    escList.textContent="";
+    escEmpty.style.display=escalations.length?"none":"";
+    escalations.slice().reverse().forEach(function(item){
+      var li=document.createElement("li");
+      li.textContent=item.question;
+      var small=document.createElement("small");
+      small.textContent="Escalated to human agent · "+item.time;
+      li.appendChild(small);
+      escList.appendChild(li);
+    });
+  }
+  function renderKb(){
+    var faqs=allFaqs();
+    kbCount.textContent=faqs.length+" approved";
+    kbList.textContent="";
+    faqs.forEach(function(faq){
+      var li=document.createElement("li");
+      li.textContent=faq.title+(faq.custom?" (added by you)":"");
+      kbList.appendChild(li);
+    });
+  }
+  function renderChips(){
+    chipsBox.textContent="";
+    SAMPLE_QUESTIONS.concat(customFaqs.map(function(f){return f.question;})).forEach(function(q){
+      var b=document.createElement("button");
+      b.type="button";b.className="chip";b.textContent=q;
+      b.addEventListener("click",function(){ask(q);});
+      chipsBox.appendChild(b);
+    });
+  }
+  function ask(question){
+    var q=String(question||"").trim();
+    if(!q){return;}
+    addMsg(q,"visitor");
+    var typing=document.createElement("span");
+    typing.className="typing";
+    typing.setAttribute("aria-label","Assistant is typing");
+    typing.innerHTML="<i></i><i></i><i></i>";
+    chat.appendChild(typing);
+    scrollChat();
+    setTimeout(function(){
+      typing.remove();
+      var hit=findAnswer(q,allFaqs());
+      if(hit){
+        addMsg(hit.faq.answer,"bot","Source: "+hit.faq.title+" FAQ (approved)");
+      }else{
+        addMsg(ESCALATION_MESSAGE,"esc-msg","No approved FAQ matched → agent inbox");
+        escalations.push({question:q,time:new Date().toLocaleString()});
+        save(ESC_KEY,escalations);
+        renderEscalations();
+      }
+    },450);
+  }
+
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var q=input.value;
+    input.value="";
+    ask(q);
+    input.focus();
+  });
+
+  var faqForm=document.getElementById("faqForm");
+  var faqMsg=document.getElementById("faqMsg");
+  faqForm.addEventListener("submit",function(e){
+    e.preventDefault();
+    var question=document.getElementById("faqQuestion").value.trim();
+    var answer=document.getElementById("faqAnswer").value.trim();
+    var keywords=document.getElementById("faqKeywords").value.split(",").map(function(k){return k.trim().toLowerCase();}).filter(Boolean);
+    if(!question||!answer||!keywords.length){
+      faqMsg.className="form-msg err";
+      faqMsg.textContent="Please fill in the question, approved answer, and at least one keyword.";
+      return;
+    }
+    var title=question.replace(/\?+$/,"");
+    if(title.length>60){title=title.slice(0,57)+"…";}
+    customFaqs.push({title:title,question:question,answer:answer,keywords:keywords,custom:true});
+    save(FAQ_KEY,customFaqs);
+    faqForm.reset();
+    faqMsg.className="form-msg ok";
+    faqMsg.textContent="FAQ approved and saved in this browser. Testing it in the chat now:";
+    renderKb();
+    renderChips();
+    addMsg("New FAQ added to the approved knowledge base: "+question,"sys");
+    setTimeout(function(){ask(question);},350);
+  });
+
+  document.getElementById("clearEsc").addEventListener("click",function(){
+    escalations=[];
+    save(ESC_KEY,escalations);
+    renderEscalations();
+  });
+  document.getElementById("resetDemo").addEventListener("click",function(){
+    customFaqs=[];escalations=[];
+    save(FAQ_KEY,customFaqs);save(ESC_KEY,escalations);
+    renderKb();renderChips();renderEscalations();
+    faqMsg.className="form-msg";faqMsg.textContent="";
+    addMsg("Demo data reset. Your added FAQs and escalations were removed from this browser.","sys");
+  });
+
+  addMsg("Hi! I answer only from the approved FAQs listed beside this chat — try a sample question, ask about pricing or setup, or add your own FAQ and watch me learn it. Anything outside the knowledge base goes to a human agent.","bot","Browser demo · keyword matching, no AI model");
+  renderChips();
+  renderKb();
+  renderEscalations();
+
+  /* Hero preview chips (illustrative) */
+  var heroBody=document.getElementById("chatBody");
+  document.querySelectorAll(".widget .chip").forEach(function(chip){
+    chip.addEventListener("click",function(){
+      var q=document.createElement("div");q.className="msg visitor";q.textContent=chip.dataset.q;heroBody.appendChild(q);
+      var t=document.createElement("span");t.className="typing";t.innerHTML="<i></i><i></i><i></i>";heroBody.appendChild(t);
       setTimeout(function(){
         t.remove();
-        var a=document.createElement('div');a.className='msg bot';a.textContent=chip.dataset.a;
-        var c=document.createElement('span');c.className='cite';c.textContent=chip.dataset.c;a.appendChild(c);
-        body.appendChild(a);
+        var a=document.createElement("div");a.className="msg bot";a.textContent=chip.dataset.a;
+        var c=document.createElement("span");c.className="cite";c.textContent=chip.dataset.c;a.appendChild(c);
+        heroBody.appendChild(a);
       },700);
     });
   });
-  if('IntersectionObserver' in window){
+
+  if("IntersectionObserver" in window){
     var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
     },{threshold:.12});
-    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+    document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
   }else{
-    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+    document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in");});
   }
+
+  /* Exposed for headless tests */
+  window.SupportBotDemo={findAnswer:findAnswer,scoreFaq:scoreFaq,DEFAULT_FAQS:DEFAULT_FAQS,ESCALATION_MESSAGE:ESCALATION_MESSAGE};
 })();
 </script>
 </body>
